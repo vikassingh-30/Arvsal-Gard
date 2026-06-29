@@ -1,0 +1,80 @@
+{
+  "name": "arvsal-guard",
+  "version": "1.0.0",
+  "description": "Arvsal Guard Antivirus",
+  "main": "main.js",
+  "author": "Atharv",
+  "license": "MIT",
+
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "chokidar": "^3.6.0",
+    "fs-extra": "^11.3.4",
+    "sqlite3": "^5.1.7"
+  },
+
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^26.8.1"
+  },
+
+  "build": {
+    "appId": "com.arvsal.guard",
+    "productName": "Arvsal Guard",
+
+    "asar": true,
+
+    "asarUnpack": [
+      "src/sentinel/**"
+    ],
+
+    "directories": {
+      "output": "dist"
+    },
+
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/images/icon.ico"
+    },
+
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Arvsal Guard",
+      "installerIcon": "src/assets/images/icon.ico",
+      "uninstallerIcon": "src/assets/images/icon.ico",
+      "runAfterFinish": true
+    },
+
+    "extraResources": [
+      {
+        "from": "src/database/",
+        "to": "src/database/",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "src/sentinel/dissector.exe",
+        "to": "src/sentinel/dissector.exe"
+      },
+      {
+        "from": "src/assets/",
+        "to": "src/assets/",
+        "filter": ["**/*"]
+      }
+    ]
+  }
+}

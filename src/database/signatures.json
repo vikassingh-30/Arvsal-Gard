@@ -1,0 +1,7 @@
+{
+  "malware_signatures": [
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "placeholder_hash_for_testing"
+  ],
+  "last_updated": "2026-03-01"
+}
